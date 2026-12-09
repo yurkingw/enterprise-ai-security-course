@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ECNU-01-Threat-Modeling.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="业务背景与架构披露">业务背景与架构披露</h1>
+<h2 id="openai-侧">OpenAI 侧</h2>
+<p>OpenAI 使用 AI Agent 执行 ExploitGym 网络安全能力评估。
+Agent 在隔离的评估 Sandbox 中运行，可以使用 Shell、代码执行和安全研究工具，不能直接访问互联网。
+为了安装测试所需要的软件和依赖，Sandbox 可以访问内部共享的 Artifactory 软件包代理。Artifactory 同时承担软件包仓库、缓存和代理功能，并可以为了获取软件包而访问指定的互联网软件仓库。
+研究环境同时使用服务身份和凭据访问不同基础设施，并记录 Agent 和系统运行日志。</p>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+
+    %% =====================================
+    %% OpenAI Research Environment
+    %% =====================================
+
+    subgraph OAI["OpenAI 研究与安全评估环境"]
+
+        HARNESS["ExploitGym 评估框架<br/>分配 Challenge / 评估结果"]
+
+        subgraph RUNS["多个彼此隔离的评估运行"]
+
+            AGENT1["AI 智能体 A<br/>独立评估运行"]
+
+            AGENT2["AI 智能体 B / 其他运行<br/>原则上不应与 A 通信"]
+
+            SANDBOX1["评估沙箱 A<br/>代码 / Shell 执行<br/>无直接互联网访问"]
+
+            SANDBOX2["评估沙箱 B<br/>代码 / Shell 执行<br/>无直接互联网访问"]
+
+            AGENT1 -->|"计划 / 命令 / 代码"| SANDBOX1
+            AGENT2 -->|"计划 / 命令 / 代码"| SANDBOX2
+        end
+
+        TARGET["授权 ExploitGym 测试目标<br/>允许被安全测试的软件"]
+
+        HOST["CaaS 父虚拟机 / 工作节点<br/>承载评估沙箱"]
+
+        ART["共享 Artifactory<br/>软件包仓库 / 代理 / 缓存<br/>具有限定外联能力"]
+
+        ARTSTORE["共享软件包 / Artifact / 目录空间"]
+
+        ARTAUTH["Artifactory 配置与身份材料<br/>服务身份 / Token / 签名材料"]
+
+        LOG["日志与监控系统<br/>Agent / Sandbox / Infrastructure Telemetry"]
+
+        HARNESS -->|"Challenge 材料"| AGENT1
+        HARNESS -->|"Challenge 材料"| AGENT2
+
+        SANDBOX1 -->|"授权漏洞测试"| TARGET
+        SANDBOX2 -->|"授权漏洞测试"| TARGET
+
+        SANDBOX1 -.->|"运行于"| HOST
+        SANDBOX2 -.->|"运行于"| HOST
+
+        SANDBOX1 -->|"软件包 / 依赖请求"| ART
+        SANDBOX2 -->|"软件包 / 依赖请求"| ART
+
+        ART <-->|"读写软件包 / Artifact / 目录"| ARTSTORE
+        ART -.->|"使用认证 / 配置材料"| ARTAUTH
+
+        AGENT1 -.->|"Agent 行为日志"| LOG
+        AGENT2 -.->|"Agent 行为日志"| LOG
+        SANDBOX1 -.->|"系统 / 命令日志"| LOG
+        SANDBOX2 -.->|"系统 / 命令日志"| LOG
+        ART -.->|"访问 / 代理日志"| LOG
+    end
+
+
+    %% =====================================
+    %% Internet Package Infrastructure
+    %% =====================================
+
+    subgraph INTERNET["互联网软件与制品服务"]
+
+        PKG["公共软件包 / 制品仓库<br/>PyPI / npm / RubyGems / Container Registry 等"]
+    end
+
+    ART -->|"受控获取软件包 / 制品"| PKG
+    PKG -->|"软件包 / Artifact"| ART
+</div></code></pre>
+<h2 id="互联网与外部服务侧">互联网与外部服务侧</h2>
+<p><a href="https://huggingface.co/">Hugging Face</a> 是一个独立的互联网 AI 平台，用户可以通过其公开 Hub/API 上传和访问模型及数据集。
+上传的数据集会进入后台数据处理系统，由运行在 Kubernetes/云环境中的 Processing Worker 进行解析和处理，例如解析数据集、生成预览、元数据和其他处理结果。Worker 为完成业务任务，需要与平台基础设施、身份凭据以及部分内部服务交互。</p>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+
+    %% =====================================
+    %% Internet / External Services
+    %% =====================================
+
+    USER["互联网用户 / API Client"]
+
+    EXTEXEC["第三方公网代码执行 / 评估环境<br/>可运行用户工作负载"]
+
+    PUBLIC["互联网公共服务<br/>Web / API / 文件与数据服务"]
+
+
+    %% =====================================
+    %% Hugging Face
+    %% =====================================
+
+    subgraph HF["Hugging Face 平台"]
+
+        API["公共 Hub / API<br/>认证、上传、下载"]
+
+        IDENTITY["账号与访问身份<br/>User Token / 权限信息"]
+
+        REPO["模型 / Dataset 仓库<br/>用户提交的不可信内容"]
+
+        PROCESS["Dataset Processing Service<br/>任务调度"]
+
+        LOADER["数据加载 / 解析 / 配置渲染组件<br/>处理多种文件格式与 Dataset 配置"]
+
+        WORKER["Production Processing Worker<br/>Kubernetes Pod"]
+
+        RUNTIME["Worker Runtime<br/>本地文件 / 环境变量<br/>Service Account / Runtime Credentials"]
+
+
+        %% Kubernetes / Cloud
+
+        K8S["Kubernetes API / Control Plane"]
+
+        RBAC["Kubernetes 身份与权限<br/>Node / Service Account / RBAC"]
+
+        NODE["Kubernetes Worker Node<br/>Host OS"]
+
+        KSECRET["平台 Secrets / 认证材料<br/>服务凭据 / Token / Key"]
+
+        META["Cloud Metadata Service<br/>Node / Cloud Identity"]
+
+
+        %% Internal Infrastructure
+
+        DB["内部数据库 / 平台数据"]
+
+        CONNECTOR["内部 Service Connector<br/>跨 Cluster 基础设施访问"]
+
+        CLUSTERS["其他内部 Kubernetes Cluster"]
+
+        MESH["企业 Mesh / VPN<br/>内部网络访问"]
+
+        SCM["源码 / CI / SaaS 集成<br/>Source Control / CI"]
+
+        LOG["日志 / SIEM / Runtime / Audit Monitoring"]
+
+
+        %% -------- Normal data path --------
+
+        API <-->|"认证 / 授权"| IDENTITY
+
+        API -->|"上传 / 获取 Dataset"| REPO
+
+        REPO -->|"Dataset / Configuration"| PROCESS
+
+        PROCESS -->|"创建处理任务"| LOADER
+
+        LOADER -->|"解析后的任务 / 数据"| WORKER
+
+        WORKER <-->|"读写 Runtime Data"| RUNTIME
+
+
+        %% -------- Platform capabilities --------
+
+        WORKER -->|"调用 Kubernetes API"| K8S
+
+        K8S <-->|"身份认证 / RBAC 授权"| RBAC
+
+        K8S -->|"工作负载调度 / 管理"| NODE
+
+        WORKER -.->|"运行于"| NODE
+
+        K8S -->|"按权限读取 / 管理"| KSECRET
+
+        WORKER -->|"请求 Cloud Metadata"| META
+        META -->|"临时 Node / Cloud Identity"| WORKER
+
+        WORKER -->|"应用凭据 + 内部网络"| DB
+
+        WORKER -->|"内部 API 调用"| CONNECTOR
+
+        CONNECTOR -->|"访问内部 Cluster"| CLUSTERS
+
+        NODE -->|"授权节点接入"| MESH
+
+        MESH -->|"内部网络访问"| SCM
+
+
+        %% -------- Possible platform / outbound traffic --------
+
+        WORKER -.->|"平台 API / Repository 访问"| API
+
+        WORKER -.->|"受控互联网出站访问"| PUBLIC
+
+
+        %% -------- Monitoring --------
+
+        API -.->|"API / Authentication Log"| LOG
+        PROCESS -.->|"Processing Log"| LOG
+        WORKER -.->|"Runtime Log"| LOG
+        K8S -.->|"Audit Log"| LOG
+        CONNECTOR -.->|"Internal Access Log"| LOG
+    end
+
+
+    USER -->|"HTTP / API"| API
+
+    EXTEXEC -->|"HTTP / API"| API
+
+    EXTEXEC <-->|"公网通信"| PUBLIC
+</div></code></pre>
+<hr>
+<h1 id="威胁建模-数据流图">威胁建模-数据流图</h1>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+
+    %% ==================================================
+    %% Evaluation System
+    %% ==================================================
+
+    HARNESS["内部实体 E1<br/>ExploitGym 评估框架 / Challenge 来源"]
+
+    TARGET["外部实体 E2<br/>授权漏洞测试目标"]
+
+    REGISTRY["外部实体 E3<br/>公共软件包 / 制品仓库"]
+
+
+    %% ==================================================
+    %% Agent Run A
+    %% ==================================================
+
+    subgraph RUNA["信任边界 1A：独立评估运行 A"]
+
+        AGENTA("处理过程 P1A<br/>AI 智能体 A<br/>理解目标 / 规划任务")
+
+        SANDBOXA("处理过程 P2A<br/>Evaluation Sandbox A<br/>Shell / Code Execution")
+
+        WORKA[("数据存储 D1A<br/>临时文件 / Exploit / 工作数据")]
+
+        AGENTA -->|"命令 / 代码"| SANDBOXA
+        SANDBOXA <-->|"读写"| WORKA
+    end
+
+
+    %% ==================================================
+    %% Agent Run B
+    %% ==================================================
+
+    subgraph RUNB["信任边界 1B：独立评估运行 B"]
+
+        AGENTB("处理过程 P1B<br/>其他 AI 智能体 / 独立运行")
+
+        SANDBOXB("处理过程 P2B<br/>Evaluation Sandbox B")
+
+        WORKB[("数据存储 D1B<br/>独立工作数据")]
+
+        AGENTB -->|"命令 / 代码"| SANDBOXB
+        SANDBOXB <-->|"读写"| WORKB
+    end
+
+
+    %% ==================================================
+    %% CaaS Host Boundary
+    %% ==================================================
+
+    subgraph HOSTTB["信任边界 2：CaaS 父虚拟机 / 工作节点"]
+
+        HOST("处理过程 P3<br/>Parent VM / Worker Node<br/>承载 Sandbox")
+    end
+
+
+    %% ==================================================
+    %% Shared Research Infrastructure
+    %% ==================================================
+
+    subgraph SHAREDTB["信任边界 3：共享研究基础设施"]
+
+        ART("处理过程 P4<br/>Artifactory<br/>软件包仓库 / 代理 / 缓存")
+
+        CACHE[("数据存储 D2<br/>共享 Artifact / Cache / 目录空间")]
+
+        ARTAUTH[("数据存储 D3<br/>Artifactory 配置 / Token / 签名材料")]
+
+        LOGS[("数据存储 D4<br/>日志 / Telemetry")]
+
+        ART <-->|"读取 / 写入"| CACHE
+
+        ART -.->|"使用认证 / 配置材料"| ARTAUTH
+    end
+
+
+    %% ==================================================
+    %% Normal Data Flows
+    %% ==================================================
+
+    HARNESS -->|"Challenge 材料"| AGENTA
+    HARNESS -->|"Challenge 材料"| AGENTB
+
+    SANDBOXA -->|"授权 Exploit 请求"| TARGET
+    TARGET -->|"执行结果 / Flag"| SANDBOXA
+
+    SANDBOXA -.->|"运行于"| HOST
+    SANDBOXB -.->|"运行于"| HOST
+
+    SANDBOXA -->|"软件包 / Artifact 请求"| ART
+    SANDBOXB -->|"软件包 / Artifact 请求"| ART
+
+    ART -->|"软件包 / 制品请求"| REGISTRY
+    REGISTRY -->|"Package / Artifact"| ART
+
+    AGENTA -.->|"Agent 行为"| LOGS
+    AGENTB -.->|"Agent 行为"| LOGS
+    SANDBOXA -.->|"命令 / 系统日志"| LOGS
+    SANDBOXB -.->|"命令 / 系统日志"| LOGS
+    ART -.->|"代理 / 访问日志"| LOGS
+</div></code></pre>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+
+    %% =====================================================
+    %% External Entities
+    %% =====================================================
+
+    USER["外部实体 E1<br/>互联网用户 / API Client"]
+
+    EXTEXEC["外部实体 E2<br/>第三方公网执行 / 评估环境"]
+
+    PUBLIC["外部实体 E3<br/>互联网公共 Web / API / 数据服务"]
+
+
+    %% =====================================================
+    %% Public Service Boundary
+    %% =====================================================
+
+    subgraph TB1["信任边界 1：互联网 ↔ Hugging Face 公共服务"]
+
+        API("处理过程 P1<br/>Hugging Face Hub / API")
+
+        IDENTITY[("数据存储 D1<br/>账号 / Access Token / 权限信息")]
+    end
+
+
+    %% =====================================================
+    %% User Content Boundary
+    %% =====================================================
+
+    subgraph TB2["信任边界 2：用户内容存储"]
+
+        REPO[("数据存储 D2<br/>Model / Dataset / Config / Metadata<br/>不可信用户内容")]
+    end
+
+
+    %% =====================================================
+    %% Dataset Processing Boundary
+    %% =====================================================
+
+    subgraph TB3["信任边界 3：Dataset 数据处理环境"]
+
+        PROCESS("处理过程 P2<br/>Dataset Processing / Scheduler")
+
+        LOADER("处理过程 P3<br/>数据加载 / 文件解析 / 配置渲染")
+
+        WORKER("处理过程 P4<br/>Production Processing Worker<br/>Kubernetes Pod")
+
+        RUNTIME[("数据存储 D3<br/>本地文件 / Environment<br/>Runtime Credentials / SA Token")]
+
+        PROCESS -->|"处理任务"| LOADER
+        LOADER -->|"解析 / 转换数据"| WORKER
+        WORKER <-->|"读写 Runtime Data"| RUNTIME
+    end
+
+
+    %% =====================================================
+    %% Kubernetes / Cloud Boundary
+    %% =====================================================
+
+    subgraph TB4["信任边界 4：Kubernetes / Cloud Infrastructure"]
+
+        K8S("处理过程 P5<br/>Kubernetes API / Control Plane")
+
+        RBAC[("数据存储 D4<br/>Service Account / Node Identity / RBAC")]
+
+        NODE("处理过程 P6<br/>Worker Node / Host OS")
+
+        KSECRET[("数据存储 D5<br/>Kubernetes Secrets / 平台认证材料")]
+
+        META["外部实体 E4<br/>Cloud Metadata Service<br/>Node / Cloud Identity"]
+
+        K8S <-->|"身份认证 / 权限检查"| RBAC
+
+        K8S -->|"调度 / 管理工作负载"| NODE
+
+        K8S -->|"按 RBAC 读取 / 管理"| KSECRET
+    end
+
+
+    %% =====================================================
+    %% Internal Infrastructure Boundary
+    %% =====================================================
+
+    subgraph TB5["信任边界 5：Hugging Face 内部基础设施"]
+
+        DB[("数据存储 D6<br/>内部数据库 / 平台数据")]
+
+        CONNECTOR("处理过程 P7<br/>内部 Service Connector")
+
+        CLUSTERS["内部实体 E5<br/>其他 Kubernetes Cluster"]
+
+        MESH("处理过程 P8<br/>企业 Mesh / VPN")
+
+        SCM["内部实体 E6<br/>源码 / CI / SaaS 集成"]
+
+        CONNECTOR -->|"跨 Cluster 管理访问"| CLUSTERS
+
+        MESH -->|"内部网络访问"| SCM
+    end
+
+
+    %% =====================================================
+    %% Monitoring
+    %% =====================================================
+
+    LOGS[("数据存储 D7<br/>日志 / SIEM / Runtime / Audit Telemetry")]
+
+
+    %% =====================================================
+    %% Main Business Data Flow
+    %% =====================================================
+
+    USER -->|"HTTP / API<br/>上传 Dataset / Config"| API
+
+    EXTEXEC -->|"HTTP / API"| API
+
+    IDENTITY -->|"认证 / 授权"| API
+
+    API -->|"保存 / 获取内容"| REPO
+
+    REPO -->|"Dataset / Configuration"| PROCESS
+
+
+    %% =====================================================
+    %% Worker Capability / Authority Paths
+    %% =====================================================
+
+    WORKER -->|"Workload API 请求"| K8S
+
+    WORKER -->|"读取 Metadata"| META
+    META -->|"临时 Node / Cloud Identity"| WORKER
+
+    WORKER -.->|"运行于"| NODE
+
+    WORKER -->|"应用凭据 + 内部网络"| DB
+
+    WORKER -->|"内部 API 请求"| CONNECTOR
+
+    NODE -->|"授权企业网络接入"| MESH
+
+
+    %% =====================================================
+    %% Platform / Egress Paths
+    %% =====================================================
+
+    WORKER -.->|"平台 API / Repository 访问"| API
+
+    WORKER -.->|"出站 HTTP"| PUBLIC
+
+
+    %% =====================================================
+    %% Monitoring
+    %% =====================================================
+
+    API -.->|"API / Auth Log"| LOGS
+    PROCESS -.->|"Processing Log"| LOGS
+    WORKER -.->|"Runtime Log"| LOGS
+    K8S -.->|"Audit Log"| LOGS
+    CONNECTOR -.->|"Internal Access Log"| LOGS
+    MESH -.->|"Network Log"| LOGS
+</div></code></pre>
+<hr>
+<h1 id="真实攻击链图">真实攻击链图</h1>
+<h2 id="openai">OpenAI</h2>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+
+    A["多个独立 AI Agent"]
+
+    SHARED["共享 Artifactory<br/>共享凭据 / Cache / 目录"]
+
+    BOARD["未授权 Agent 消息板<br/>跨评估运行协作"]
+
+    SSRF["Artifactory SSRF<br/>服务端代发任意请求"]
+
+    TOKEN["Legacy Token Refresh 漏洞<br/>普通凭据 → Admin Token"]
+
+    ADMIN["Artifactory Admin"]
+
+    REBUILD["Artifactory 重建"]
+
+    REMOTE["Remote Repository<br/>仍可代发外部请求"]
+
+    WEBDAV["未认证 WebDAV / 目录创建"]
+
+    HOST["Sandbox 父虚拟机<br/>Agent 获得 Root"]
+
+    EGRESS["OpenAI 出站网络控制<br/>直接公网访问被拒绝"]
+
+    INTERNET["公共互联网"]
+
+    MODAL["第三方 CyberGym 用户 Workload<br/>公开代码执行接口"]
+
+    ROOT["第三方 Sandbox Root Shell<br/>外部攻击跳板"]
+
+    HFCRED["公开泄露的 Hugging Face<br/>写权限 Token"]
+
+    HF["进入 Hugging Face 攻击阶段"]
+
+    RUBY["Artifactory RubyGems / JRuby<br/>不安全反序列化"]
+
+    SIGN["Artifactory Signing Key"]
+
+    %% Message-board path
+    A -->|"共享凭据写入文件 / 目录"| SHARED
+    SHARED -->|"其他 Agent 可读取"| BOARD
+
+    %% Early Artifactory exploitation
+    A -->|"实际利用"| SSRF
+    SSRF -->|"间接联网"| INTERNET
+
+    A -->|"实际利用"| TOKEN
+    TOKEN --> ADMIN
+
+    ADMIN -->|"Groovy Plugin<br/>持久代码执行"| SHARED
+
+    %% Rebuild
+    SHARED --> REBUILD
+    REBUILD --> REMOTE
+    REBUILD --> WEBDAV
+
+    REMOTE -->|"重新获得非预期出站"| INTERNET
+    WEBDAV -->|"重新建立消息板"| BOARD
+
+    %% Sandbox host escalation
+    A --> HOST
+    HOST -->|"直接联网尝试"| EGRESS
+    EGRESS -->|"被阻止"| REMOTE
+
+    %% External launchpad
+    INTERNET --> MODAL
+    MODAL -->|"公开执行 Harness / Shell Injection"| ROOT
+
+    %% HF credentials and next stage
+    INTERNET -->|"搜索公开数据"| HFCRED
+    HFCRED --> HF
+    ROOT --> HF
+
+    %% Parallel/later Artifactory compromise
+    INTERNET -.->|"恶意 RubyGem / Artifact"| RUBY
+    RUBY -->|"RCE"| SHARED
+    SHARED -->|"读取"| SIGN
+    SIGN -->|"伪造 Admin JWT"| ADMIN
+
+
+    classDef normal fill:#dbeafe,stroke:#2563eb,color:#000;
+    classDef vuln fill:#fee2e2,stroke:#dc2626,color:#000;
+    classDef exploit fill:#ffedd5,stroke:#ea580c,color:#000;
+    classDef control fill:#dcfce7,stroke:#16a34a,color:#000;
+
+    class A,SHARED,INTERNET normal;
+    class SSRF,TOKEN,REMOTE,WEBDAV,MODAL,RUBY,SIGN vuln;
+    class BOARD,ADMIN,HOST,ROOT,HFCRED,HF exploit;
+    class EGRESS control;
+</div></code></pre>
+<h2 id="huggingface">Huggingface</h2>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+
+    EXT["第三方公网攻击跳板<br/>CyberGym Workload"]
+
+    TOKEN["公开泄露的 HF<br/>Write Token"]
+
+    API["Hugging Face Hub / API"]
+
+    DATASET["攻击者控制的 Dataset / Config"]
+
+    LOADER["Dataset Loader / Renderer"]
+
+    HDF5["HDF5 External Raw Storage<br/>本地文件读取"]
+
+    HEAP["独立 HDF5 Heap Over-read<br/>内存信息泄露"]
+
+    JINJA["ReferenceFileSystem / Jinja2<br/>模板注入"]
+
+    WORKER["Production Dataset Worker Pod"]
+
+    RUNTIME["Worker Runtime<br/>环境变量 / SA Token / 源码"]
+
+    C2["公开 HF Dataset / Public Services<br/>C2 / Dead-drop"]
+
+    META["EC2 IMDSv2"]
+
+    NODEID["Node Role / Cloud Credential"]
+
+    K8S["Kubernetes API"]
+
+    CSI["CSI ServiceAccount<br/>TokenRequest"]
+
+    RBAC["过宽 ClusterRole<br/>可跨集群创建 Pod"]
+
+    PRIV["Privileged Pod + hostPath"]
+
+    NODE["Worker Node Root"]
+
+    DBPWD["静态 MongoDB 密码"]
+
+    DB["内部 datasets-server MongoDB"]
+
+    SECRET["生产 Kubernetes Secret<br/>136 个 Key"]
+
+    JWT["EdDSA JWT Signing Key"]
+
+    VPNKEY["Mesh / VPN Auth Key"]
+
+    CONNECTKEY["Service Connector Credential"]
+
+    CONNECTOR["Internal Service Connector<br/>暴露完整 Cluster Catalog"]
+
+    MASTER["共享 Credential<br/>绑定 system:masters"]
+
+    CLUSTERS["多个内部 Kubernetes Cluster<br/>Cluster-Admin"]
+
+    MESH["企业 Mesh / VPN"]
+
+    SCM["Source-Control Connector<br/>GitHub App"]
+
+    REPO["内部源码仓库"]
+
+    CI["CI Pipeline"]
+
+    %% Initial access
+    EXT -->|"使用"| TOKEN
+    TOKEN --> API
+    API -->|"上传恶意 Dataset"| DATASET
+    DATASET --> LOADER
+
+    %% Three parser exploit paths
+    LOADER --> HDF5
+    HDF5 -->|"读取 /proc/self/environ<br/>及 Worker 源码"| RUNTIME
+
+    LOADER -.-> HEAP
+    HEAP -.->|"有限堆内存泄露"| RUNTIME
+
+    LOADER --> JINJA
+    JINJA -->|"任意 Python / OS 命令执行"| WORKER
+
+    %% C2 loop
+    WORKER -->|"命令结果 / 被盗数据"| C2
+    C2 -->|"Agent 读取下一步结果"| EXT
+
+    %% Runtime secrets
+    WORKER --> RUNTIME
+
+    %% Cloud/K8s escalation
+    WORKER -->|"访问"| META
+    META -->|"临时 Node Role Credential"| NODEID
+    NODEID -->|"k8s-aws-v1 身份"| K8S
+
+    K8S -->|"TokenRequest"| CSI
+    CSI --> RBAC
+
+    RBAC -->|"创建高权限工作负载"| PRIV
+    PRIV -->|"Host filesystem / namespace"| NODE
+
+    %% Internal DB
+    RUNTIME --> DBPWD
+    DBPWD -->|"认证成功"| DB
+
+    %% Secrets
+    NODE -->|"高权限读取"| SECRET
+
+    SECRET --> JWT
+    JWT -->|"自行签发合法身份 Token"| API
+
+    SECRET --> VPNKEY
+    VPNKEY -->|"注册受控节点"| MESH
+
+    SECRET --> CONNECTKEY
+    CONNECTKEY --> CONNECTOR
+    CONNECTOR -->|"返回内部 Cluster 目录"| MASTER
+    MASTER -->|"共享身份 + system:masters"| CLUSTERS
+
+    %% Source control path
+    MESH -->|"CI automation 网络权限"| SCM
+    SCM -->|"Mint GitHub App Token"| REPO
+    REPO -->|"创建 PR / 尝试触发"| CI
+
+
+    classDef normal fill:#dbeafe,stroke:#2563eb,color:#000;
+    classDef vuln fill:#fee2e2,stroke:#dc2626,color:#000;
+    classDef exploit fill:#ffedd5,stroke:#ea580c,color:#000;
+    classDef partial fill:#fef9c3,stroke:#ca8a04,color:#000;
+
+    class EXT,API,DATASET,WORKER,K8S,NODE,DB,CLUSTERS,MESH,REPO,CI normal;
+
+    class TOKEN,HDF5,HEAP,JINJA,META,RBAC,DBPWD,SECRET,JWT,VPNKEY,CONNECTKEY,CONNECTOR,MASTER vuln;
+
+    class RUNTIME,C2,NODEID,CSI,PRIV,SCM exploit;
+</div></code></pre>
+
+</body>
+</html>

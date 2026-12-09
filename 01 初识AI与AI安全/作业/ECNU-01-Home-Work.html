@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ECNU-01-Home-Work.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="业务背景">业务背景</h1>
+<p>某大型 AI 服务商提供两类大语言模型服务：</p>
+<ul>
+<li><strong>高级模型</strong>：能力强、成本高，具有较强推理能力；</li>
+<li><strong>轻量模型</strong>：能力较弱、但成本低，支持一般推理。</li>
+</ul>
+<p>高级模型在回答复杂问题时会产生内部 <strong>Reasoning Trace（推理轨迹）</strong>。</p>
+<p>推理轨迹可能包含模型解决问题的详细过程。因此，这些数据既可能属于模型厂商的重要知识产权，也可能包含用户提供的数据、内部上下文或其他敏感信息。</p>
+<p>为降低内部推理轨迹被直接获取、用于模型蒸馏或造成敏感信息泄露的风险，服务商不会把推理轨迹以明文形式返回，而是：</p>
+<blockquote>
+<p><strong>将推理轨迹加密后，以一个不透明的加密推理块返回给客户端。</strong></p>
+</blockquote>
+<p>客户端无法直接读取其中内容。</p>
+<p>为了让模型在后续请求中继续之前的推理状态，客户端需要将加密推理块重新发送给 AI 服务商。该服务商同时提供多种模型，客户端可以在每次 API 请求中指定需要调用的模型。</p>
+<hr>
+<h1 id="作业要求">作业要求</h1>
+<p>假设你是一名安全架构师，需要对一个支持多种推理模型的 AI API 系统进行威胁建模。</p>
+<p>系统允许客户端：</p>
+<ul>
+<li>创建多个会话；</li>
+<li>自主选择调用不同模型；</li>
+<li>接收并保存模型返回的加密推理块；</li>
+<li>在后续请求中重新提交已有的加密推理块；</li>
+<li>保存或分享 Agent / API 会话记录。</li>
+</ul>
+<p>请使用课堂学习的“灵魂四问”威胁建模方法进行分析，完成所有任务要求。</p>
+<hr>
+<h1 id="系统架构">系统架构</h1>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart LR
+
+    %% ==========================================
+    %% 用户与客户端
+    %% ==========================================
+
+    USER["用户 / API Client"]
+
+    subgraph CLIENT["客户端 / Agent 应用"]
+
+        SESSIONA["会话 A"]
+
+        SESSIONB["会话 B"]
+
+        SELECT["模型选择<br/>Model ID"]
+
+        BLOCKSTORE[("本地会话状态<br/>加密推理块<br/>Encrypted Reasoning Block")]
+
+        HISTORY[("会话 / Agent 日志<br/>Prompt / Answer / Reasoning Block")]
+
+        SESSIONA --> SELECT
+        SESSIONB --> SELECT
+
+        SESSIONA <-->|"保存 / 读取"| BLOCKSTORE
+        SESSIONB <-->|"保存 / 读取"| BLOCKSTORE
+
+        SESSIONA -.->|"记录"| HISTORY
+        SESSIONB -.->|"记录"| HISTORY
+    end
+
+
+    %% ==========================================
+    %% 模型服务商
+    %% ==========================================
+
+    subgraph PROVIDER["大模型服务商"]
+
+        API["统一模型 API<br/>接收 Model ID / Prompt / Reasoning Block"]
+
+        ROUTER["模型路由<br/>根据 Model ID 选择模型"]
+
+        BLOCK["推理块处理逻辑<br/>验证 / 解密 / 恢复推理上下文"]
+
+        STRONG["高级推理模型<br/>高能力 / 高成本"]
+
+        LIGHT["轻量推理模型<br/>低成本"]
+
+        REASON["内部推理状态<br/>Reasoning Trace"]
+
+        OUTPUT["最终可见回答"]
+
+        API -->|"Model ID"| ROUTER
+
+        API -->|"加密推理块"| BLOCK
+
+        ROUTER --> STRONG
+        ROUTER --> LIGHT
+
+        BLOCK -->|"恢复后的推理上下文"| STRONG
+        BLOCK -->|"恢复后的推理上下文"| LIGHT
+
+        STRONG -->|"产生内部推理"| REASON
+        LIGHT -->|"产生内部推理"| REASON
+
+        REASON -->|"封装 / 加密"| BLOCK
+
+        STRONG -->|"最终回答"| OUTPUT
+        LIGHT -->|"最终回答"| OUTPUT
+
+        OUTPUT --> API
+        BLOCK -->|"新的加密推理块"| API
+    end
+
+
+    %% ==========================================
+    %% 外部存储 / 分享
+    %% ==========================================
+
+    PUBLIC[("公开或共享的 Agent 记录<br/>GitHub / Dataset Platform / Log Repository")]
+
+
+    %% ==========================================
+    %% 数据流
+    %% ==========================================
+
+    USER -->|"创建 / 继续会话"| SESSIONA
+    USER -->|"创建 / 继续会话"| SESSIONB
+
+    SELECT -->|"Model ID"| API
+
+    SESSIONA -->|"Prompt + Reasoning Block"| API
+    SESSIONB -->|"Prompt + Reasoning Block"| API
+
+    API -->|"Answer + Encrypted Reasoning Block"| SESSIONA
+    API -->|"Answer + Encrypted Reasoning Block"| SESSIONB
+
+    HISTORY -.->|"用户可选择分享 / 发布"| PUBLIC
+</div></code></pre>
+<blockquote>
+<p><strong>说明：</strong></p>
+<p>“推理块处理”是用于本例威胁建模的逻辑组件，并不代表真实厂商一定采用完全相同的内部实现。</p>
+</blockquote>
+<hr>
+<h1 id="任务-1它在做什么">任务 1：它在做什么</h1>
+<p>根据给出的架构图，识别系统中的：</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th style="text-align:right">最低要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要处理组件</td>
+<td style="text-align:right">5 个</td>
+</tr>
+<tr>
+<td>主要数据 / 资产</td>
+<td style="text-align:right">5 个</td>
+</tr>
+<tr>
+<td>数据存储</td>
+<td style="text-align:right">3 个</td>
+</tr>
+<tr>
+<td>外部实体</td>
+<td style="text-align:right">2 个</td>
+</tr>
+<tr>
+<td>信任边界</td>
+<td style="text-align:right">4 个</td>
+</tr>
+</tbody>
+</table>
+<p>特别思考以下资产是否需要保护：</p>
+<ul>
+<li>用户 Prompt</li>
+<li>会话历史</li>
+<li>明文推理轨迹</li>
+<li>加密推理块</li>
+<li>模型选择信息</li>
+<li>API / Agent 日志</li>
+<li>模型厂商的推理知识</li>
+</ul>
+<p>回答：</p>
+<blockquote>
+<p><strong>加密推理块本身是否仍然属于敏感资产？为什么？</strong></p>
+</blockquote>
+<p>根据给出的业务架构，绘制自己的数据流图。</p>
+<p>至少包含：</p>
+<p><strong>外部实体、处理过程、数据存储、数据流、信任边界。</strong></p>
+<p>DFD 必须能够体现：</p>
+<table>
+<thead>
+<tr>
+<th>数据流</th>
+<th>要体现的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户 → Client</td>
+<td>Prompt 从哪里进入</td>
+</tr>
+<tr>
+<td>Client → API</td>
+<td>请求中可以包含哪些数据</td>
+</tr>
+<tr>
+<td>Client → API</td>
+<td>用户如何选择目标模型</td>
+</tr>
+<tr>
+<td>Model → Client</td>
+<td>加密推理块如何返回</td>
+</tr>
+<tr>
+<td>Client → Storage</td>
+<td>推理块保存在哪里</td>
+</tr>
+<tr>
+<td>Storage → 新会话</td>
+<td>历史推理块如何再次使用</td>
+</tr>
+<tr>
+<td>API → 不同模型</td>
+<td>同一服务商如何提供多个模型</td>
+</tr>
+<tr>
+<td>Session → Log</td>
+<td>会话记录如何保存或分享</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="任务-2有什么问题">任务 2：有什么问题</h1>
+<p>至少识别 <strong>8 个不同威胁</strong>。</p>
+<p>不能只写：</p>
+<blockquote>
+<p>数据泄露<br>
+身份认证问题<br>
+加密问题</p>
+</blockquote>
+<p>每个威胁必须写成一个完整的 <strong>威胁场景</strong>：</p>
+<blockquote>
+<p><strong>谁，可以利用什么数据或组件，通过什么方式，影响什么资产，并产生什么后果。</strong></p>
+</blockquote>
+<p>例如格式：</p>
+<blockquote>
+<p>如果 ______ 获得 ______，可能通过 ______，导致 ______。</p>
+</blockquote>
+<p>8 个威胁至少应覆盖下面 <strong>5 类攻击面中的 4 类</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>攻击面</th>
+<th>思考方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>用户 / 身份</strong></td>
+<td>数据属于哪个用户？</td>
+</tr>
+<tr>
+<td><strong>会话</strong></td>
+<td>一个会话的数据能否进入另一个会话？</td>
+</tr>
+<tr>
+<td><strong>模型</strong></td>
+<td>不同模型之间是否应该互相信任？</td>
+</tr>
+<tr>
+<td><strong>数据 / 状态</strong></td>
+<td>加密推理块是否可以复制、重放或分享？</td>
+</tr>
+<tr>
+<td><strong>日志 / 外部共享</strong></td>
+<td>看不懂的密文是否可以安全公开？</td>
+</tr>
+</tbody>
+</table>
+<p>特别思考：</p>
+<blockquote>
+<p>如果 API 请求允许客户端同时提交 <strong>Model ID + Prompt + Encrypted Reasoning Block</strong>，会产生什么新的信任关系？</p>
+</blockquote>
+<p>从 8 个威胁中选择你认为最重要的 <strong>前 3 项</strong>。</p>
+<p>使用：</p>
+<p><strong>可能性：低 / 中 / 高</strong></p>
+<p><strong>影响：低 / 中 / 高</strong></p>
+<p>进行简单排序，并用一句话说明理由。</p>
+<p>重点不是计算精确风险分数，而是回答：</p>
+<blockquote>
+<p><strong>哪个信任边界一旦失效，可能造成最大的影响？</strong></p>
+</blockquote>
+<hr>
+<h1 id="任务-3应该如何做">任务 3：应该如何做</h1>
+<p>请基于系统中的身份、状态、生命周期、组件权限和信任边界，定义至少 4 条必须始终成立的安全不变量。</p>
+<p>安全不变量是：</p>
+<blockquote>
+<p><strong>无论系统如何运行，都必须始终成立的安全规则。</strong></p>
+</blockquote>
+<p>例如：</p>
+<pre class="hljs"><code><div>“未经授权的外部实体不得读取服务商内部的明文推理状态。”
+</div></code></pre>
+<p>不要直接使用上述问题作为答案，需要给出自己的安全规则并说明理由。</p>
+<p>从你识别出的威胁中选择风险最高的 <strong>5 个</strong>，分别提出安全控制。</p>
+<p>每项必须包括：</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>威胁</td>
+<td>什么可能出问题</td>
+</tr>
+<tr>
+<td>资产</td>
+<td>影响什么</td>
+</tr>
+<tr>
+<td>控制</td>
+<td>如何阻止或降低风险</td>
+</tr>
+<tr>
+<td>控制位置</td>
+<td>Client / API / Session / Model / Cryptography / Logging</td>
+</tr>
+<tr>
+<td>剩余风险</td>
+<td>控制后还可能发生什么</td>
+</tr>
+</tbody>
+</table>
+<p>注意：</p>
+<blockquote>
+<p><strong>“推理块已经加密”不能单独作为完整控制。</strong></p>
+</blockquote>
+<hr>
+<h1 id="任务-4还能做什么">任务 4：还能做什么</h1>
+<p>将上述 5 个安全控制设计对应 <strong>5 个安全测试</strong>。</p>
+<p>每个测试写：</p>
+<pre class="hljs"><code><div>测试场景
+↓
+操作
+↓
+预期安全结果
+</div></code></pre>
+<p>本任务只要求设计安全测试和预期结果。</p>
+<hr>
+<h1 id="思考题">思考题</h1>
+<p>用 <strong>200–300 字</strong>回答：</p>
+<h2 id="encryption--security加密不等于安全是否成立">“Encryption ≠ Security（加密不等于安全）”是否成立？</h2>
+<p>请结合本系统解释：</p>
+<ol>
+<li>加密解决了什么问题？</li>
+<li>加密没有解决什么问题？</li>
+<li>一个攻击者完全不破解加密算法，是否仍有可能获得受保护的数据？</li>
+<li>除了 Confidentiality（机密性），一个加密对象还需要哪些安全属性？</li>
+</ol>
+<hr>
+<h1 id="提交内容">提交内容</h1>
+<p>最终提交一份的威胁建模报告：</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th style="text-align:right">要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DFD</td>
+<td style="text-align:right">1 张</td>
+</tr>
+<tr>
+<td>资产 / 信任边界</td>
+<td style="text-align:right">1 组</td>
+</tr>
+<tr>
+<td>威胁</td>
+<td style="text-align:right">≥ 8 个</td>
+</tr>
+<tr>
+<td>安全不变量</td>
+<td style="text-align:right">≥ 4 条</td>
+</tr>
+<tr>
+<td>重点安全控制</td>
+<td style="text-align:right">≥ 5 个</td>
+</tr>
+<tr>
+<td>安全测试</td>
+<td style="text-align:right">≥ 5 个</td>
+</tr>
+<tr>
+<td>Top Risks</td>
+<td style="text-align:right">3 个</td>
+</tr>
+<tr>
+<td>最终思考</td>
+<td style="text-align:right">200–300 字</td>
+</tr>
+</tbody>
+</table>
+<p>建议完成时间：</p>
+<p><strong>90-120 分钟。</strong></p>
+
+</body>
+</html>
